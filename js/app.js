@@ -200,11 +200,11 @@
     document.documentElement.lang = language;
     document.body.classList.toggle('bn', language === 'bn');
     document.title = language === 'bn'
-      ? 'জুরিস্ট লিগ্যাল ইনস্টিটিউট | আইনি শিক্ষা ও সেবা'
-      : 'Jurist Legal Institute | Legal Education & Services';
+      ? 'জুরিস্ট লিগ্যাল ইনস্টিটিউট | আইনি পরামর্শ, শিক্ষা ও গবেষণা'
+      : 'Jurist Legal Institute | Legal Counsel, Education & Research';
     document.getElementById('metaDescription').content = language === 'bn'
-      ? 'জুরিস্ট লিগ্যাল ইনস্টিটিউট শিক্ষা, গবেষণা ও আইনি সেবার মাধ্যমে আইনি জ্ঞান এবং পেশাগত উৎকর্ষ উন্নত করে।'
-      : 'Jurist Legal Institute advances legal knowledge and professional excellence through education, research and legal services in Bangladesh.';
+      ? 'জুরিস্ট লিগ্যাল ইনস্টিটিউট সততা ও অঙ্গীকারের সঙ্গে বাংলাদেশে পেশাগত আইনি পরামর্শ, মামলা পরিচালনা, শিক্ষা এবং প্রাতিষ্ঠানিক সহায়তা প্রদান করে।'
+      : 'Jurist Legal Institute provides professional legal counsel, advocacy, education and institutional support in Bangladesh, guided by integrity and commitment.';
 
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       element.textContent = t(element.dataset.i18n);

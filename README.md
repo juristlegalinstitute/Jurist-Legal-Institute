@@ -9,6 +9,10 @@ A responsive, zero-build static site for Jurist Legal Institute. It uses semanti
 - `js/data.js` — editable English and Bangla content, focus areas, services, founder profile and contact locations.
 - `js/app.js` — content rendering, language selection, category filtering, navigation and enquiry form.
 - `images/Parvej Talukdar.jpeg` — founder portrait used on the page.
+- `images/legal-library.webp` — locally bundled library photograph used by the home hero.
+- `JULI-Institute-Profile.html` — bilingual, printable profile downloaded from the header.
+
+The hero photograph is an Unsplash library image, bundled as WebP for reliable loading. Its source is `https://images.unsplash.com/photo-1507842217343-583bb7270b66` and it is used under the Unsplash License.
 
 ## Preview and languages
 
