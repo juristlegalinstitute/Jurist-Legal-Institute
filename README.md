@@ -1,21 +1,21 @@
 # Jurist Legal Institute website
 
-This repository started without an application framework or existing site files. The current public site is implemented as a lightweight, responsive static HTML page at `index.html`, with no new framework or unconfigured backend introduced.
+A responsive, zero-build static site for Jurist Legal Institute. It uses semantic HTML, Tailwind CSS via CDN, custom CSS, and vanilla JavaScript.
 
-## Current functionality
+## Files
 
-- Responsive, accessible navigation and reduced-motion-aware reveal effects.
-- Homepage sections for the Institute, legal services, academy, research, founder profile, chambers and consultation requests.
-- Client-side filtering for learning areas and searchable research categories.
-- Consultation form validation that prepares an email in the visitor's email application. It does **not** make or confirm a booking, and the page does not store form data.
-- Verified profile and contact information only; no phone number, credentials or institutional affiliations have been invented.
+- `index.html` — page structure and CDN references.
+- `css/styles.css` — custom layout, typography and responsive styles.
+- `js/data.js` — editable English and Bangla content, focus areas, services, founder profile and contact locations.
+- `js/app.js` — content rendering, language selection, category filtering, navigation and enquiry form.
+- `images/Parvej Talukdar.jpeg` — founder portrait used on the page.
 
-## Image assets and backend scope
+## Preview and languages
 
-The founder portrait is stored at `images/Parvej Talukdar.jpeg` and used in the founder section. A source copy is also retained in `public/images/`.
+Open `index.html` with a local static server or publish the repository root. No build or package installation is required. The language toggle remembers the selected language; append `?lang=bn` to open directly in Bangla.
 
-No database, authentication provider, mail service, admin application, student-registration system or booking API is configured in the repository. The public page does not simulate those features or claim that a request was recorded. Those capabilities require real service credentials and server-side implementation before they can be enabled.
+Tailwind CSS, Lucide icons and Google Fonts load from their respective CDNs. Custom component styles are local; Tailwind utility layout requires its CDN to load.
 
-## Preview
+## Contact form and verified details
 
-Open `index.html` in a browser or publish the repository with a static hosting provider. Fonts load from Google Fonts; the page remains usable with system fonts if that service is unavailable.
+The enquiry form validates input and prepares a message in the visitor's email application. It does not send, record or confirm a booking. No phone number, unverified credentials, faculty members, success metrics or unsupported course claims are shown. Legal outcomes are not guaranteed.
