@@ -77,6 +77,16 @@ body.bn .hero-section h1{line-height:1.25}
 .resource-card{display:flex;min-height:82px;align-items:center;gap:12px;border:1px solid #e2e8f0;border-radius:16px;background:white;padding:16px;color:#10243e;font-size:13px;font-weight:700;transition:border-color .2s,transform .2s}
 .resource-card:hover{transform:translateY(-2px);border-color:#c9a227}
 .resource-card svg{width:18px;height:18px;flex:none;color:#a98417}
+.course-search-label{display:block;margin-bottom:8px;color:#334155;font-size:12px;font-weight:700}
+.course-search{max-width:520px}
+.course-card{display:flex;min-height:260px;flex-direction:column;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.course-card:hover{transform:translateY(-3px);border-color:#d6c27b;box-shadow:0 16px 36px #0b192c0d}
+.course-number{color:#a98417;font-family:"Playfair Display","Hind Siliguri",serif;font-size:21px}
+.course-category{margin:13px 0 8px;color:#64748b;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.course-card h3{margin:0;color:#10243e;font-family:"Playfair Display","Hind Siliguri",serif;font-size:17px;font-weight:600;line-height:1.5}
+.bn .course-card h3{font-family:"Hind Siliguri",sans-serif;line-height:1.55}
+.course-card a{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:19px;color:#10243e;font-size:12px;font-weight:800}
+.course-card a svg{width:15px;height:15px;color:#a98417}
 .location-card{border-left:2px solid #c9a227;background:#f8fafc;padding:14px 16px}
 .location-card h3{margin:0 0 5px;color:#10243e;font-size:13px;font-weight:700}
 .location-card p{margin:0;color:#64748b;font-size:12px;line-height:1.7;white-space:pre-line}

@@ -23,7 +23,7 @@
         <span class="leading-tight"><span class="block font-display text-sm font-bold tracking-[.12em] text-navy-950 sm:text-base">JURIST</span><span class="block text-[9px] font-semibold tracking-[.18em] text-slate-500 sm:text-[10px]">LEGAL INSTITUTE</span></span>
       </a>
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">
-        <a href="#home" data-i18n="navHome">Home</a><a href="#learning" data-i18n="navLearning">Learning</a><a href="#services" data-i18n="navServices">Services</a><a href="#about" data-i18n="navAbout">About</a><a href="#faculty" data-i18n="navFaculty">Faculty</a><a href="#resources" data-i18n="navResources">Resources</a><a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#home" data-i18n="navHome">Home</a><a href="#courses" data-i18n="navLearning">Courses</a><a href="#services" data-i18n="navServices">Services</a><a href="#about" data-i18n="navAbout">About</a><a href="#faculty" data-i18n="navFaculty">Faculty</a><a href="#resources" data-i18n="navResources">Resources</a><a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="flex shrink-0 items-center gap-2 sm:gap-3">
         <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch to Bangla"><span data-language-option="en">EN</span><span class="text-slate-300">/</span><span data-language-option="bn">বাংলা</span></button>
@@ -71,6 +71,21 @@
         </div>
         <div id="focusFilters" class="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter learning areas"></div>
         <div id="focusGrid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="bg-stone-100 section-pad">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="coursesKicker">Certificate courses &amp; professional training</p>
+          <h2 class="section-title" data-i18n="coursesTitle">Course catalogue</h2>
+          <p class="section-copy" data-i18n="coursesCopy">Explore the Institute’s course titles by subject. Contact us for information about a programme.</p>
+        </div>
+        <label class="course-search-label" for="courseSearch" data-i18n="coursesSearchLabel">Search courses</label>
+        <input id="courseSearch" class="form-input course-search" type="search" data-i18n-placeholder="coursesSearchPlaceholder" placeholder="Search by course title">
+        <div id="courseFilters" class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter courses"></div>
+        <div id="courseGrid" class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="courseEmpty" class="mt-6 text-sm text-slate-600" data-i18n="coursesEmpty" hidden>No courses match this search.</p>
       </div>
     </section>
 
@@ -138,6 +153,7 @@
             <label class="form-label"><span data-i18n="formName">Your name</span><input class="form-input" name="name" autocomplete="name" required minlength="2"></label>
             <label class="form-label"><span data-i18n="formEmail">Email address</span><input class="form-input" name="email" type="email" autocomplete="email" required></label>
             <label class="form-label sm:col-span-2"><span data-i18n="formSubject">I’m enquiring about</span><select class="form-input" name="subject" required><option value="" data-i18n="formSelect">Choose a topic</option></select></label>
+            <label class="form-label sm:col-span-2"><span data-i18n="formCourse">Course of interest (optional)</span><select class="form-input" name="course"><option value="" data-i18n="formCourseNone">Select a course</option></select></label>
             <label class="form-label sm:col-span-2"><span data-i18n="formMessage">Message</span><textarea class="form-input min-h-32 resize-y" name="message" rows="4" minlength="10" maxlength="1500" required></textarea></label>
             <p class="sm:col-span-2 text-xs leading-5 text-slate-500" data-i18n="formPrivacy">Please do not include sensitive information or confidential documents.</p>
             <div class="sm:col-span-2"><button class="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy-900 px-6 text-sm font-semibold text-white transition hover:bg-navy-800" type="submit"><span data-i18n="formSubmit">Prepare email</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i></button><p id="formStatus" class="mt-3 min-h-6 text-sm text-slate-600" role="status" aria-live="polite"></p></div>

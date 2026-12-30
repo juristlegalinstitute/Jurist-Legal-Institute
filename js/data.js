@@ -2,7 +2,7 @@ window.JLI_DATA = {
   translations: {
     en: {
       skip: "Skip to content",
-      navHome: "Home", navLearning: "Learning", navServices: "Services", navAbout: "About", navFaculty: "Faculty", navResources: "Resources", navContact: "Contact", navCta: "Contact us",
+      navHome: "Home", navLearning: "Courses", navServices: "Services", navAbout: "About", navFaculty: "Faculty", navResources: "Resources", navContact: "Contact", navCta: "Contact us",
       heroKicker: "Legal knowledge. Practical understanding.",
       heroTitle: "A stronger understanding of law starts here.",
       heroCopy: "Professional legal education, research and legal services—grounded in practice, guided by integrity.",
@@ -62,11 +62,18 @@ window.JLI_DATA = {
       formSuccess: "Your email application should open with the enquiry. It has not been sent or recorded by this site.",
       footerDisclaimer: "Legal education is not legal advice. Regulated legal services are provided only by qualified and authorised professionals. Outcomes are never guaranteed.",
       footerCountry: "Bangladesh", navAria: "Main navigation", menuOpen: "Open menu", menuClose: "Close menu",
-      languageAriaBn: "Switch to Bangla", languageAriaEn: "Switch to English", filterAria: "Filter learning areas"
+      languageAriaBn: "Switch to Bangla", languageAriaEn: "Switch to English", filterAria: "Filter learning areas",
+      coursesKicker: "Certificate courses & professional training", coursesTitle: "Course catalogue",
+      coursesCopy: "Explore the Institute’s course titles by subject. Contact us for information about a programme.",
+      coursesSearchLabel: "Search courses", coursesSearchPlaceholder: "Search by course title", coursesEmpty: "No courses match this search.",
+      coursesAll: "All courses", courseContact: "Enquire about this course", courseFilterAria: "Filter courses",
+      formCourse: "Course of interest (optional)", formCourseNone: "Select a course", formCourseLabel: "Course of interest",
+      courseCategories: ["All courses", "Legal Professional Development", "Advocacy & Litigation Practice", "Supreme Court Practice", "Land Law & Registration Practice", "Legal Administration & Office Management", "Professional Examination Preparation", "International Taxation & Labour Law", "Political & Event Management", "Banking, Corporate & Commercial Legal Studies"],
+      courseCategoryBn: ["সব কোর্স", "আইন ও আইনি পেশাগত উন্নয়ন", "আইনজীবী পেশা ও মামলা পরিচালনা", "সুপ্রিম কোর্ট প্র্যাকটিস", "ভূমি আইন ও নিবন্ধন প্র্যাকটিস", "আইনি প্রশাসন ও অফিস ব্যবস্থাপনা", "পেশাগত পরীক্ষা প্রস্তুতি", "আন্তর্জাতিক কর ও শ্রম আইন", "রাজনৈতিক ও ইভেন্ট ব্যবস্থাপনা", "ব্যাংকিং, করপোরেট ও বাণিজ্যিক আইন"]
     },
     bn: {
       skip: "মূল বিষয়বস্তুতে যান",
-      navHome: "হোম", navLearning: "শিক্ষা", navServices: "সেবা", navAbout: "আমাদের সম্পর্কে", navFaculty: "নেতৃত্ব", navResources: "রিসোর্স", navContact: "যোগাযোগ", navCta: "যোগাযোগ করুন",
+      navHome: "হোম", navLearning: "কোর্সসমূহ", navServices: "সেবা", navAbout: "আমাদের সম্পর্কে", navFaculty: "নেতৃত্ব", navResources: "রিসোর্স", navContact: "যোগাযোগ", navCta: "যোগাযোগ করুন",
       heroKicker: "আইনি জ্ঞান। বাস্তব উপলব্ধি।",
       heroTitle: "আইনকে গভীরভাবে বোঝার শুরু এখানেই।",
       heroCopy: "অনুশীলনভিত্তিক ও সততার দ্বারা পরিচালিত পেশাগত আইনি শিক্ষা, গবেষণা এবং আইনি সেবা।",
@@ -126,7 +133,14 @@ window.JLI_DATA = {
       formSuccess: "আপনার ইমেল অ্যাপ্লিকেশনে জিজ্ঞাসাটি খুলবে। এই সাইট থেকে এটি পাঠানো বা সংরক্ষণ করা হয়নি।",
       footerDisclaimer: "আইনি শিক্ষা আইনি পরামর্শ নয়। নিয়ন্ত্রিত আইনি সেবা কেবল যোগ্য ও অনুমোদিত পেশাজীবীদের মাধ্যমে প্রদান করা হয়। কোনো ফলাফল নিশ্চিত নয়।",
       footerCountry: "বাংলাদেশ", navAria: "মূল নেভিগেশন", menuOpen: "মেনু খুলুন", menuClose: "মেনু বন্ধ করুন",
-      languageAriaBn: "বাংলায় দেখুন", languageAriaEn: "ইংরেজিতে দেখুন", filterAria: "শিক্ষার ক্ষেত্র বাছাই করুন"
+      languageAriaBn: "বাংলায় দেখুন", languageAriaEn: "ইংরেজিতে দেখুন", filterAria: "শিক্ষার ক্ষেত্র বাছাই করুন",
+      coursesKicker: "সার্টিফিকেট কোর্স ও পেশাগত প্রশিক্ষণ", coursesTitle: "কোর্স তালিকা",
+      coursesCopy: "বিষয় অনুযায়ী ইনস্টিটিউটের কোর্সের নাম দেখুন। কোনো প্রোগ্রাম সম্পর্কে জানতে যোগাযোগ করুন।",
+      coursesSearchLabel: "কোর্স খুঁজুন", coursesSearchPlaceholder: "কোর্সের নাম দিয়ে খুঁজুন", coursesEmpty: "এই অনুসন্ধানের সঙ্গে মেলে এমন কোনো কোর্স নেই।",
+      coursesAll: "সব কোর্স", courseContact: "এই কোর্স সম্পর্কে জানতে চান", courseFilterAria: "কোর্স বাছাই করুন",
+      formCourse: "আগ্রহের কোর্স (ঐচ্ছিক)", formCourseNone: "কোর্স নির্বাচন করুন", formCourseLabel: "আগ্রহের কোর্স",
+      courseCategories: ["All courses", "Legal Professional Development", "Advocacy & Litigation Practice", "Supreme Court Practice", "Land Law & Registration Practice", "Legal Administration & Office Management", "Professional Examination Preparation", "International Taxation & Labour Law", "Political & Event Management", "Banking, Corporate & Commercial Legal Studies"],
+      courseCategoryBn: ["সব কোর্স", "আইন ও আইনি পেশাগত উন্নয়ন", "আইনজীবী পেশা ও মামলা পরিচালনা", "সুপ্রিম কোর্ট প্র্যাকটিস", "ভূমি আইন ও নিবন্ধন প্র্যাকটিস", "আইনি প্রশাসন ও অফিস ব্যবস্থাপনা", "পেশাগত পরীক্ষা প্রস্তুতি", "আন্তর্জাতিক কর ও শ্রম আইন", "রাজনৈতিক ও ইভেন্ট ব্যবস্থাপনা", "ব্যাংকিং, করপোরেট ও বাণিজ্যিক আইন"]
     }
   },
   focusAreas: [
@@ -174,3 +188,41 @@ window.JLI_DATA = {
   ],
   topics:["topicServices","topicLearning","topicResearch","topicOther"]
 };
+
+window.JLI_DATA.courses = [
+  {category:1,en:"Certificate Course in Paralegal Studies",bn:"সার্টিফিকেট কোর্স ইন প্যারালিগ্যাল স্টাডিজ"},
+  {category:1,en:"Certificate Course in Advocate Clerkship",bn:"সার্টিফিকেট কোর্স ইন অ্যাডভোকেট ক্লার্কশিপ"},
+  {category:1,en:"Certificate Course in Court Petition Drafting",bn:"সার্টিফিকেট কোর্স ইন কোর্ট পিটিশন ড্রাফটিং"},
+  {category:1,en:"Certificate Course in Legal Drafting",bn:"সার্টিফিকেট কোর্স ইন লিগ্যাল ড্রাফটিং"},
+  {category:2,en:"Certificate Course in Civil Law and Civil Litigation Practice for Newly Enrolled Advocates",bn:"নবীন আইনজীবীদের জন্য দেওয়ানি আইন ও দেওয়ানি মামলা পরিচালনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:2,en:"Certificate Course in Criminal Law and Criminal Litigation Practice for Newly Enrolled Advocates",bn:"নবীন আইনজীবীদের জন্য ফৌজদারি আইন ও ফৌজদারি মামলা পরিচালনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:2,en:"Certificate Course in Practical Legal Practice for Newly Enrolled Advocates",bn:"নবীন আইনজীবীদের জন্য প্র্যাকটিক্যাল লিগ্যাল প্র্যাকটিস সার্টিফিকেট কোর্স"},
+  {category:3,en:"Certificate Course in Writ Practice before the Supreme Court",bn:"সুপ্রিম কোর্টে রিট প্র্যাকটিস বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:3,en:"Certificate Course in Criminal Practice before the Supreme Court",bn:"সুপ্রিম কোর্টে ফৌজদারি মামলা পরিচালনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:3,en:"Certificate Course in Civil Practice before the Supreme Court",bn:"সুপ্রিম কোর্টে দেওয়ানি মামলা পরিচালনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:4,en:"Certificate Course in Deed Registration and Land Surveying for Newly Enrolled Advocates",bn:"নবীন আইনজীবীদের জন্য দলিল নিবন্ধন ও ভূমি জরিপ বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:4,en:"Certificate Course in Land Documentation and Legal Procedures",bn:"সার্টিফিকেট কোর্স ইন ল্যান্ড ডকুমেন্টেশন অ্যান্ড লিগ্যাল প্রসিডিউর"},
+  {category:4,en:"Certificate Course in Land Appeal Tribunal",bn:"ভূমি আপিল ট্রাইব্যুনাল বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:4,en:"Certificate Course in Land Appeal Tribunal Practice",bn:"ভূমি আপিল ট্রাইব্যুনাল প্র্যাকটিস বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:5,en:"Certificate Course in Law Chamber Management",bn:"সার্টিফিকেট কোর্স ইন চেম্বার ম্যানেজমেন্ট"},
+  {category:5,en:"Certificate Course in Office Management",bn:"সার্টিফিকেট কোর্স ইন অফিস ম্যানেজমেন্ট"},
+  {category:5,en:"Certificate Course in Sub-Registry Office Management and Procedures",bn:"সার্টিফিকেট কোর্স ইন সাব-রেজিস্ট্রি অফিস ম্যানেজমেন্ট অ্যান্ড প্রসিডিউর"},
+  {category:5,en:"Certificate Course in Land Office Management and Procedures",bn:"সার্টিফিকেট কোর্স ইন ল্যান্ড অফিস ম্যানেজমেন্ট অ্যান্ড প্রসিডিউর"},
+  {category:6,en:"Advocate Enrolment Examination Coaching Programme",bn:"অ্যাডভোকেটশিপ এনরোলমেন্ট এক্সামিনেশন কোচিং"},
+  {category:6,en:"Supreme Court Practice Examination Coaching Programme",bn:"সুপ্রিম কোর্ট প্র্যাকটিস এক্সামিনেশন কোচিং"},
+  {category:6,en:"Income Tax Practitioner (ITP) Examination Coaching Programme",bn:"আইটিপি (ইনকাম ট্যাক্স প্র্যাকটিশনার) পরীক্ষার কোচিং"},
+  {category:6,en:"VAT Consultant Examination Coaching Programme",bn:"ভ্যাট কনসালট্যান্ট পরীক্ষার কোচিং"},
+  {category:7,en:"Certificate Course in UK Taxation",bn:"যুক্তরাজ্যের করব্যবস্থা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:7,en:"Certificate Course in USA Taxation",bn:"যুক্তরাষ্ট্রের করব্যবস্থা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:7,en:"Certificate Course in International Taxation and Tax Compliance",bn:"আন্তর্জাতিক ট্যাক্সেশন ও ট্যাক্স কমপ্লায়েন্স বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:7,en:"Certificate Course in Labour Law and Management",bn:"শ্রম আইন ও ব্যবস্থাপনা বিষয়ক কোর্স"},
+  {category:7,en:"Certificate Course in Labour Law and Human Resource Management",bn:"শ্রম আইন ও মানবসম্পদ ব্যবস্থাপনা বিষয়ক কোর্স"},
+  {category:8,en:"Certificate Course in Political Event Management",bn:"রাজনৈতিক ইভেন্ট ব্যবস্থাপনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:8,en:"Certificate Course in Seminar and Symposium Management",bn:"সেমিনার ও সিম্পোজিয়াম ব্যবস্থাপনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:9,en:"Certificate Course in Documentation and Court Procedure Practice for Bank Legal Officers and Bank Officers",bn:"ব্যাংকের আইন কর্মকর্তা ও ব্যাংক কর্মকর্তাদের জন্য ডকুমেন্টেশন ও আদালতের কার্যক্রম পরিচালনা বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:9,en:"Certificate Course in Banking Legal Practice and Procedures for Law Officers",bn:"ব্যাংকিং লিগ্যাল প্র্যাকটিস ও প্রসিডিউর বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:9,en:"Bank Law Officer Job Preparation Course",bn:"ব্যাংক ল অফিসার পদে চাকরির প্রস্তুতিমূলক কোর্স"},
+  {category:9,en:"Certificate Course in Practice and Procedures under the Artha Rin Adalat Ain, Negotiable Instruments Act (NI Act) and Corporate Legal Practice",bn:"অর্থঋণ আদালত আইন, নেগোশিয়েবল ইন্সট্রুমেন্টস অ্যাক্ট (NI Act) ও করপোরেট লিগ্যাল প্র্যাকটিসের কার্যপদ্ধতি বিষয়ক কোর্স"},
+  {category:9,en:"Certificate Course in Legal Practice for Businesspersons and Non-Legal Professionals",bn:"ব্যবসায়ী ও অ-আইন পেশাজীবীদের জন্য লিগ্যাল প্র্যাকটিস বিষয়ক সার্টিফিকেট কোর্স"},
+  {category:9,en:"Certificate Course in Legal Documentation for Newly Enrolled Advocates",bn:"নবীন তালিকাভুক্ত আইনজীবীদের জন্য আইনি ডকুমেন্টেশন বিষয়ক সার্টিফিকেট কোর্স"}
+];

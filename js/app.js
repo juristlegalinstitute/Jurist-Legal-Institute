@@ -17,6 +17,7 @@
     }
   }
   let activeCategory = 'all';
+  let activeCourseCategory = 'all';
 
   const t = (key) => translations[language][key] || translations.en[key] || key;
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -72,6 +73,59 @@
         <p>${escapeHTML(t(area.copy))}</p>
       </article>
     `).join('');
+  }
+
+  function renderCourseFilters() {
+    const container = document.getElementById('courseFilters');
+    container.setAttribute('aria-label', t('courseFilterAria'));
+    const labels = language === 'bn'
+      ? translations.bn.courseCategoryBn
+      : translations.en.courseCategories;
+    container.innerHTML = labels.map((label, index) => {
+      const category = index === 0 ? 'all' : String(index);
+      return `<button class="filter-button" type="button" data-course-category="${category}" aria-pressed="${activeCourseCategory === category}">${escapeHTML(label)}</button>`;
+    }).join('');
+    container.querySelectorAll('button').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCourseCategory = button.dataset.courseCategory;
+        renderCourseFilters();
+        renderCourses();
+      });
+    });
+  }
+
+  function renderCourses() {
+    const query = document.getElementById('courseSearch').value.trim().toLocaleLowerCase(language);
+    const courses = data.courses.filter((course) => {
+      const matchesCategory = activeCourseCategory === 'all' || String(course.category) === activeCourseCategory;
+      const title = language === 'bn' ? course.bn : course.en;
+      return matchesCategory && title.toLocaleLowerCase(language).includes(query);
+    });
+    document.getElementById('courseGrid').innerHTML = courses.map((course) => {
+      const index = data.courses.indexOf(course);
+      const title = language === 'bn' ? course.bn : course.en;
+      const category = language === 'bn'
+        ? translations.bn.courseCategoryBn[course.category]
+        : translations.en.courseCategories[course.category];
+      return `<article class="course-card"><span class="course-number">${String(index + 1).padStart(2, '0')}</span><p class="course-category">${escapeHTML(category)}</p><h3>${escapeHTML(title)}</h3><a href="#contact" data-course-id="${index}">${escapeHTML(t('courseContact'))}${icon('arrow-up-right')}</a></article>`;
+    }).join('');
+    document.getElementById('courseEmpty').hidden = courses.length > 0;
+    document.getElementById('courseGrid').querySelectorAll('[data-course-id]').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelector('select[name="course"]').value = link.dataset.courseId;
+        document.querySelector('select[name="subject"]').value = 'topicLearning';
+        window.setTimeout(() => document.getElementById('contact').scrollIntoView(), 0);
+      });
+    });
+  }
+
+  function renderCourseOptions() {
+    const select = document.querySelector('select[name="course"]');
+    const selectedCourse = select.value;
+    select.innerHTML = `<option value="">${escapeHTML(t('formCourseNone'))}</option>` + data.courses.map((course, index) => `
+      <option value="${index}">${escapeHTML(language === 'bn' ? course.bn : course.en)}</option>
+    `).join('');
+    select.value = selectedCourse;
   }
 
   function renderServices() {
@@ -155,6 +209,9 @@
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       element.textContent = t(element.dataset.i18n);
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
     document.querySelector('.main-nav').setAttribute('aria-label', t('navAria'));
     document.querySelector('.main-nav').querySelectorAll('a').forEach((link) => {
       link.setAttribute('aria-label', link.textContent.trim());
@@ -177,12 +234,15 @@
     renderPrinciples();
     renderFilters();
     renderFocusAreas();
+    renderCourseFilters();
+    renderCourses();
     renderServices();
     renderValues();
     renderFaculty();
     renderResources();
     renderLocations();
     renderTopics();
+    renderCourseOptions();
     refreshIcons();
     try {
       localStorage.setItem('jli-language', language);
@@ -215,6 +275,7 @@
     document.body.classList.toggle('menu-open', isOpen);
   });
   nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.getElementById('courseSearch').addEventListener('input', renderCourses);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenu();
   });
@@ -246,11 +307,16 @@
     }
     const values = new FormData(form);
     const selectedTopic = t(values.get('subject'));
+    const courseIndex = values.get('course');
+    const selectedCourse = courseIndex === ''
+      ? ''
+      : (language === 'bn' ? data.courses[Number(courseIndex)].bn : data.courses[Number(courseIndex)].en);
     const subject = `${selectedTopic} — Jurist Legal Institute`;
     const body = [
       `${t('formName')}: ${values.get('name')}`,
       `${t('formEmail')}: ${values.get('email')}`,
       `${t('formSubject')}: ${selectedTopic}`,
+      ...(selectedCourse ? [`${t('formCourseLabel')}: ${selectedCourse}`] : []),
       '',
       `${t('formMessage')}: ${values.get('message')}`
     ].join('\n');
