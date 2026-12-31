@@ -246,6 +246,8 @@ const instituteSections = {
       ],
     },
     faculty: {
+      kicker: "Faculty profile",
+      heading: "The people behind the practice",
       role: "Founder & Principal",
       biography: "Founder and Principal of Jurist Legal Institute, leading its legal services, academy and research.",
       education: "LL.B. (Honours), LL.M., University of Chittagong",
@@ -314,6 +316,8 @@ const instituteSections = {
       ],
     },
     faculty: {
+      kicker: "শিক্ষক পরিচিতি",
+      heading: "পেশাগত অনুশীলনের নেপথ্যের মানুষ",
       role: "প্রতিষ্ঠাতা ও অধ্যক্ষ",
       biography: "জুরিস্ট লিগ্যাল ইনস্টিটিউটের প্রতিষ্ঠাতা ও অধ্যক্ষ; এর আইনি সেবা, একাডেমি এবং গবেষণার নেতৃত্বে রয়েছেন।",
       education: "এলএল.বি. (সম্মান), এলএল.এম., চট্টগ্রাম বিশ্ববিদ্যালয়",
@@ -677,22 +681,28 @@ export function Home() {
         </div>
       </section>
 
-      <section id="faculty" className="bg-paper px-5 py-16 text-ink md:px-8 md:py-24">
-        <div className="mx-auto grid max-w-[1400px] overflow-hidden rounded-[24px] border border-ink/10 bg-white md:grid-cols-[.8fr_1.2fr]">
-          <img src="/photos/parvez.jpeg" alt={lang === "en" ? "M. A. K. Parvez Talukdar" : "এম. এ. কে. পারভেজ তালুকদার"} className="aspect-[4/5] h-full w-full object-cover object-top md:aspect-auto md:min-h-[480px]" />
-          <div className="p-6 md:p-10 lg:p-12">
-            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{sections.faculty.role}</p>
-            <h2 className="font-display mt-3 text-4xl md:text-5xl">M. A. K. Parvez Talukdar</h2>
-            <p className="mt-4 leading-relaxed text-ink/65">{sections.faculty.biography}</p>
-            <p className="mt-3 font-semibold">{sections.faculty.education}</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {sections.faculty.credentials.map((credential) => (
-                <span key={credential} className="border border-ink/10 bg-paper/70 px-3 py-2 text-xs leading-relaxed text-ink/75">
-                  {credential}
-                </span>
-              ))}
-            </div>
+      <section id="faculty" className="girih relative overflow-hidden bg-navy px-5 py-16 text-paper md:px-8 md:py-24">
+        <div className="relative mx-auto max-w-[1400px]">
+          <div className="mb-8 text-center">
+            <p className="text-[11px] tracking-[0.24em] text-gold-2 uppercase">{sections.faculty.kicker}</p>
+            <h2 className="font-display mt-3 text-4xl md:text-6xl">{sections.faculty.heading}</h2>
           </div>
+          <article className="grid overflow-hidden border border-line bg-ink/85 shadow-2xl md:grid-cols-[.8fr_1.2fr]">
+            <img src="/photos/parvez.jpeg" alt={lang === "en" ? "M. A. K. Parvez Talukdar" : "এম. এ. কে. পারভেজ তালুকদার"} className="aspect-[4/5] h-full w-full object-cover object-top md:aspect-auto md:min-h-[480px]" />
+            <div className="p-6 md:p-10 lg:p-12">
+              <p className="text-[11px] tracking-[0.24em] text-gold-2 uppercase">{sections.faculty.role}</p>
+              <h3 className="font-display mt-3 text-4xl md:text-5xl">M. A. K. Parvez Talukdar</h3>
+              <p className="mt-4 leading-relaxed text-mist">{sections.faculty.biography}</p>
+              <p className="mt-3 font-semibold text-paper">{sections.faculty.education}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {sections.faculty.credentials.map((credential) => (
+                  <span key={credential} className="border border-line-strong px-3 py-2 text-xs leading-relaxed text-paper/85">
+                    {credential}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
