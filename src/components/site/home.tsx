@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  BookOpenText,
+  FileSearch,
+  Files,
+  GraduationCap,
+  Menu,
+  Scale,
+  ScrollText,
+  SearchCheck,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 
 type Lang = "en" | "bn";
 
@@ -175,6 +188,145 @@ const courseCategories = {
   ],
 } as const;
 
+const instituteSections = {
+  en: {
+    services: {
+      kicker: "One institute, connected disciplines",
+      title: "Education, services & research",
+      intro: "Explore the Institute's work across legal services, professional learning and legal knowledge.",
+      cards: [
+        {
+          title: "Legal services",
+          description: "Legal consultancy and professional services across civil, criminal, family, property and commercial matters.",
+          detail: "Regulated legal services are provided only by qualified and authorised legal professionals. Outcomes are never guaranteed.",
+          action: "Contact the Institute",
+          href: "#contact",
+          icon: Scale,
+        },
+        {
+          title: "Professional academy",
+          description: "Practice-focused learning in drafting, procedure, legal research and case analysis.",
+          detail: "Programme dates and accreditation information are not published here. Contact the Institute for current details.",
+          action: "Explore courses",
+          href: "#pathways",
+          icon: GraduationCap,
+        },
+        {
+          title: "Research & knowledge",
+          description: "Legal articles, research papers, legislative updates and publications as they become available.",
+          detail: "Publication categories are listed below; no articles or papers are currently published on this site.",
+          action: "Browse resources",
+          href: "#resources",
+          icon: BookOpenText,
+        },
+      ],
+    },
+    principles: {
+      kicker: "Our principles",
+      title: "Grounded in knowledge. Guided by integrity.",
+      intro: "Careful learning, responsible practice and shared legal knowledge shape the Institute's approach.",
+      cards: [
+        { title: "Professional learning", description: "Practical legal education for students and legal professionals.", icon: GraduationCap },
+        { title: "Research & analysis", description: "Developing legal reasoning and a careful approach to sources.", icon: SearchCheck },
+        { title: "Responsible practice", description: "Clear, ethical communication about legal services and outcomes.", icon: ShieldCheck },
+        { title: "Shared knowledge", description: "Legal knowledge made accessible through education and research.", icon: BookOpen },
+      ],
+    },
+    resources: {
+      kicker: "Research & knowledge",
+      title: "Resources for legal thinking",
+      intro: "Browse the Institute's publication categories. Items will be listed here as they become available.",
+      note: "Categories only; there are currently no articles or papers published on this site.",
+      items: [
+        { title: "Legal articles", icon: BookOpenText },
+        { title: "Case analysis", icon: Files },
+        { title: "Research papers", icon: FileSearch },
+        { title: "Legislative updates", icon: ScrollText },
+        { title: "Publications", icon: BookOpen },
+      ],
+    },
+    faculty: {
+      role: "Founder & Principal",
+      biography: "Founder and Principal of Jurist Legal Institute, leading its legal services, academy and research.",
+      education: "LL.B. (Honours), LL.M., University of Chittagong",
+      credentials: [
+        "Advocate, Supreme Court of Bangladesh",
+        "Advocate, Judge Court, Chattogram",
+        "Advocate, Judge Court, Rangamati",
+        "Tax Bar Association, Chattogram",
+      ],
+    },
+  },
+  bn: {
+    services: {
+      kicker: "এক প্রতিষ্ঠান, সংযুক্ত শাখাসমূহ",
+      title: "শিক্ষা, সেবা ও গবেষণা",
+      intro: "আইনি সেবা, পেশাগত শিক্ষা এবং আইনি জ্ঞান—জুরিস্ট লিগ্যাল ইনস্টিটিউটের কার্যক্রম দেখুন।",
+      cards: [
+        {
+          title: "আইনি সেবা",
+          description: "দেওয়ানি, ফৌজদারি, পারিবারিক, সম্পত্তি ও বাণিজ্যিক বিষয়সহ আইনি পরামর্শ এবং পেশাগত সেবা।",
+          detail: "নিয়ন্ত্রিত আইনি সেবা কেবল যোগ্য ও অনুমোদিত আইনি পেশাজীবীদের মাধ্যমে প্রদান করা হয়। কোনো ফলাফল নিশ্চিত নয়।",
+          action: "ইনস্টিটিউটে যোগাযোগ",
+          href: "#contact",
+          icon: Scale,
+        },
+        {
+          title: "পেশাগত একাডেমি",
+          description: "আইনি খসড়া, কার্যপ্রণালী, আইনি গবেষণা এবং মামলা বিশ্লেষণভিত্তিক শিক্ষা।",
+          detail: "প্রোগ্রামের তারিখ ও স্বীকৃতির তথ্য এখানে প্রকাশিত হয়নি। বর্তমান তথ্যের জন্য ইনস্টিটিউটে যোগাযোগ করুন।",
+          action: "কোর্স দেখুন",
+          href: "#pathways",
+          icon: GraduationCap,
+        },
+        {
+          title: "গবেষণা ও জ্ঞান",
+          description: "আইনি প্রবন্ধ, গবেষণাপত্র, আইনসংক্রান্ত আপডেট ও প্রকাশনা পাওয়া গেলে এখানে যুক্ত হবে।",
+          detail: "নিচে প্রকাশনার বিভাগগুলো দেওয়া আছে; এই সাইটে বর্তমানে কোনো প্রবন্ধ বা গবেষণাপত্র প্রকাশিত নেই।",
+          action: "রিসোর্স দেখুন",
+          href: "#resources",
+          icon: BookOpenText,
+        },
+      ],
+    },
+    principles: {
+      kicker: "আমাদের দৃষ্টিভঙ্গি",
+      title: "জ্ঞানভিত্তিক। সততার দ্বারা পরিচালিত।",
+      intro: "মনোযোগী শিক্ষা, দায়িত্বশীল অনুশীলন এবং আইনি জ্ঞানের ভাগাভাগি ইনস্টিটিউটের দৃষ্টিভঙ্গিকে গড়ে তোলে।",
+      cards: [
+        { title: "পেশাগত শিক্ষা", description: "শিক্ষার্থী ও আইনি পেশাজীবীদের জন্য ব্যবহারিক আইনি শিক্ষা।", icon: GraduationCap },
+        { title: "গবেষণা ও বিশ্লেষণ", description: "আইনি যুক্তি এবং উৎস ব্যবহারে সতর্ক দৃষ্টিভঙ্গির বিকাশ।", icon: SearchCheck },
+        { title: "দায়িত্বশীল অনুশীলন", description: "আইনি সেবা ও ফলাফল সম্পর্কে স্পষ্ট এবং নৈতিক যোগাযোগ।", icon: ShieldCheck },
+        { title: "জ্ঞান ভাগাভাগি", description: "শিক্ষা ও গবেষণার মাধ্যমে আইনি জ্ঞান সহজলভ্য করা।", icon: BookOpen },
+      ],
+    },
+    resources: {
+      kicker: "গবেষণা ও জ্ঞান",
+      title: "আইনি চিন্তার জন্য রিসোর্স",
+      intro: "ইনস্টিটিউটের প্রকাশনা বিভাগসমূহ দেখুন। প্রকাশনা পাওয়া গেলে এখানে তালিকাভুক্ত হবে।",
+      note: "এগুলো কেবল বিভাগ; এই সাইটে বর্তমানে কোনো প্রবন্ধ বা গবেষণাপত্র প্রকাশিত নেই।",
+      items: [
+        { title: "আইনি প্রবন্ধ", icon: BookOpenText },
+        { title: "মামলা বিশ্লেষণ", icon: Files },
+        { title: "গবেষণাপত্র", icon: FileSearch },
+        { title: "আইনসংক্রান্ত আপডেট", icon: ScrollText },
+        { title: "প্রকাশনা", icon: BookOpen },
+      ],
+    },
+    faculty: {
+      role: "প্রতিষ্ঠাতা ও অধ্যক্ষ",
+      biography: "জুরিস্ট লিগ্যাল ইনস্টিটিউটের প্রতিষ্ঠাতা ও অধ্যক্ষ; এর আইনি সেবা, একাডেমি এবং গবেষণার নেতৃত্বে রয়েছেন।",
+      education: "এলএল.বি. (সম্মান), এলএল.এম., চট্টগ্রাম বিশ্ববিদ্যালয়",
+      credentials: [
+        "আইনজীবী, বাংলাদেশ সুপ্রিম কোর্ট",
+        "আইনজীবী, জেলা আদালত, চট্টগ্রাম",
+        "আইনজীবী, জেলা আদালত, রাঙামাটি",
+        "ট্যাক্স বার অ্যাসোসিয়েশন, চট্টগ্রাম",
+      ],
+    },
+  },
+} as const;
+
 export function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [open, setOpen] = useState(false);
@@ -182,6 +334,7 @@ export function Home() {
   const [courseCategory, setCourseCategory] = useState<number | "all">("all");
   const [selectedCourse, setSelectedCourse] = useState<string>(courses[0].en);
   const t = copy[lang];
+  const sections = instituteSections[lang];
 
   useEffect(() => {
     try {
@@ -359,6 +512,38 @@ export function Home() {
         </div>
       </section>
 
+      <section id="services" className="bg-paper px-5 py-16 text-ink md:px-8 md:py-24">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{sections.services.kicker}</p>
+              <h2 className="font-display mt-3 text-4xl md:text-6xl">{sections.services.title}</h2>
+            </div>
+            <p className="max-w-xl text-sm leading-relaxed text-ink/65">{sections.services.intro}</p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {sections.services.cards.map((card, index) => {
+              const Icon = card.icon;
+              return (
+                <article key={card.title} className="flex min-h-72 flex-col border border-ink/10 bg-white p-6 md:p-7">
+                  <p className="text-[10px] tracking-[0.22em] text-gold uppercase">{String(index + 1).padStart(2, "0")} / JULI</p>
+                  <Icon className="mt-7 text-gold" size={22} strokeWidth={1.7} aria-hidden="true" />
+                  <h3 className="font-display mt-4 text-3xl">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/65">{card.description}</p>
+                  <details className="mt-4 text-sm">
+                    <summary className="cursor-pointer font-semibold">{lang === "en" ? "More details" : "বিস্তারিত দেখুন"}</summary>
+                    <p className="mt-3 leading-relaxed text-ink/65">{card.detail}</p>
+                  </details>
+                  <a href={card.href} className="mt-auto inline-flex min-h-11 items-end gap-2 pt-5 text-sm font-semibold">
+                    {card.action}<ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section id="standard" className="girih relative overflow-hidden bg-navy px-5 py-24 md:px-8 md:py-32">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(40,70,140,0.35),transparent_62%)]" />
         <div className="relative mx-auto max-w-[1400px]">
@@ -388,6 +573,28 @@ export function Home() {
                 <p className="mt-3 text-sm leading-relaxed text-mist">{card.d}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="principles" className="bg-ink-2 px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{sections.principles.kicker}</p>
+            <h2 className="font-display mt-3 max-w-xl text-4xl leading-tight md:text-6xl">{sections.principles.title}</h2>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-mist">{sections.principles.intro}</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {sections.principles.cards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <article key={card.title} className="min-h-40 border border-line bg-panel p-5 md:p-6">
+                  <Icon className="text-gold" size={21} strokeWidth={1.7} aria-hidden="true" />
+                  <h3 className="font-display mt-4 text-2xl">{card.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mist">{card.description}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -470,18 +677,42 @@ export function Home() {
         </div>
       </section>
 
-      <section id="faculty" className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
-        <div className="grid gap-8 border-y border-line py-10 md:grid-cols-[240px_minmax(0,1fr)] md:items-center">
-          <img src="/photos/parvez.jpeg" alt={lang === "en" ? "M. A. K. Parvez Talukdar" : "এম. এ. কে. পারভেজ তালুকদার"} className="aspect-[4/5] w-full object-cover object-top" />
-          <div>
-            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{lang === "en" ? "Founder & Principal" : "প্রতিষ্ঠাতা ও অধ্যক্ষ"}</p>
+      <section id="faculty" className="bg-paper px-5 py-16 text-ink md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-[1400px] overflow-hidden rounded-[24px] border border-ink/10 bg-white md:grid-cols-[.8fr_1.2fr]">
+          <img src="/photos/parvez.jpeg" alt={lang === "en" ? "M. A. K. Parvez Talukdar" : "এম. এ. কে. পারভেজ তালুকদার"} className="aspect-[4/5] h-full w-full object-cover object-top md:aspect-auto md:min-h-[480px]" />
+          <div className="p-6 md:p-10 lg:p-12">
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{sections.faculty.role}</p>
             <h2 className="font-display mt-3 text-4xl md:text-5xl">M. A. K. Parvez Talukdar</h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-mist">
-              {lang === "en"
-                ? "LL.B. (Honours), LL.M., University of Chittagong. Advocate, Supreme Court of Bangladesh; Advocate, Judge Court, Chattogram and Rangamati; member of the Tax Bar Association, Chattogram."
-                : "এলএল.বি. (সম্মান), এলএল.এম., চট্টগ্রাম বিশ্ববিদ্যালয়। বাংলাদেশ সুপ্রিম কোর্টের আইনজীবী; চট্টগ্রাম ও রাঙামাটি জেলা আদালতের আইনজীবী; ট্যাক্স বার অ্যাসোসিয়েশন, চট্টগ্রামের সদস্য।"}
-            </p>
+            <p className="mt-4 leading-relaxed text-ink/65">{sections.faculty.biography}</p>
+            <p className="mt-3 font-semibold">{sections.faculty.education}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {sections.faculty.credentials.map((credential) => (
+                <span key={credential} className="border border-ink/10 bg-paper/70 px-3 py-2 text-xs leading-relaxed text-ink/75">
+                  {credential}
+                </span>
+              ))}
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="resources" className="bg-paper px-5 py-16 text-ink md:px-8 md:py-24">
+        <div className="mx-auto max-w-[1400px]">
+          <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{sections.resources.kicker}</p>
+          <h2 className="font-display mt-3 text-4xl md:text-6xl">{sections.resources.title}</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65">{sections.resources.intro}</p>
+          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {sections.resources.items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex min-h-20 items-center gap-3 border border-ink/10 bg-white px-4 py-5">
+                  <Icon className="shrink-0 text-gold" size={20} strokeWidth={1.7} aria-hidden="true" />
+                  <span className="font-display text-lg font-semibold">{item.title}</span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-xs leading-relaxed text-ink/55">{sections.resources.note}</p>
         </div>
       </section>
 

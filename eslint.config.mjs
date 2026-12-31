@@ -10,6 +10,7 @@ export default tseslint.config(
   {
     ignores: [
       "dist/**",
+      "assets/**",
       ".output/**",
       ".vercel/**",
       ".nitro/**",
