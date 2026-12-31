@@ -1,25 +1,21 @@
-# Jurist Legal Institute website
+# Jurist Legal Institute
 
-A responsive, zero-build static site for Jurist Legal Institute. It uses semantic HTML, Tailwind CSS via CDN, custom CSS, and vanilla JavaScript.
+The bilingual React/Tailwind source and GitHub Pages site for Jurist Legal Institute. The single-page experience uses the institutional theme, the 35-course catalogue, founder profile, verified contact details, and an enquiry flow that opens the visitor's email application.
 
-## Files
+## Main files
 
-- `index.html` — page structure and CDN references.
-- `css/styles.css` — custom layout, typography and responsive styles.
-- `js/data.js` — editable English and Bangla content, focus areas, services, founder profile and contact locations.
-- `js/app.js` — content rendering, language selection, category filtering, navigation and enquiry form.
-- `images/Parvej Talukdar.jpeg` — founder portrait used on the page.
-- `images/legal-library.webp` — locally bundled library photograph used by the home hero.
-- `JULI-Institute-Profile.html` — bilingual, printable profile downloaded from the header.
+- `src/components/site/home.tsx` — page, English/Bangla content, catalogue search and filters, mobile navigation, and enquiry form.
+- `src/styles.css` — theme tokens, typography, and responsive visual styles.
+- `static/` — standalone Vite entry used to export the site for GitHub Pages.
+- `public/` — photographs, profile document, favicon, and static assets.
+- `vite.config.ts` and `vercel.json` — retained Vercel/TanStack application configuration.
 
-The hero photograph is an Unsplash library image, bundled as WebP for reliable loading. Its source is `https://images.unsplash.com/photo-1507842217343-583bb7270b66` and it is used under the Unsplash License.
+## Local development and publishing
 
-## Preview and languages
+Run `npm ci` to install dependencies and `npm run dev` for local development. `npm run typecheck` checks TypeScript and `npm run build` checks the Vercel application build.
 
-Open `index.html` with a local static server or publish the repository root. No build or package installation is required. The language toggle remembers the selected language; append `?lang=bn` to open directly in Bangla.
+The repository's GitHub Pages configuration publishes from the repository root. Run `npm run publish:pages` from this directory to create the static build and copy it to that root. Commit and push to `main` to publish at the configured domain.
 
-Tailwind CSS, Lucide icons and Google Fonts load from their respective CDNs. Custom component styles are local; Tailwind utility layout requires its CDN to load.
+## Content boundaries
 
-## Contact form and verified details
-
-The enquiry form validates input and prepares a message in the visitor's email application. It does not send, record or confirm a booking. No phone number, unverified credentials, faculty members, success metrics or unsupported course claims are shown. Legal outcomes are not guaranteed.
+The course catalogue lists the supplied course names in English and Bangla. Fees, durations, eligibility, availability, additional faculty, testimonials, and article content are not fabricated. Enquiries are not stored or submitted by a backend.
