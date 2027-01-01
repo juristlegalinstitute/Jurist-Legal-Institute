@@ -703,6 +703,30 @@ export function Home() {
             </h2>
           </div>
 
+          <article className="founder-profile" aria-label={lang === "en" ? "Founder and Principal" : "প্রতিষ্ঠাতা ও অধ্যক্ষ"}>
+            <div className="founder-profile-photo">
+              <img
+                src="/images/advocate-parvez-talukdar.jpg"
+                alt={lang === "en" ? "M. A. K. Parvez Talukdar, Founder and Principal" : "এম. এ. কে. পারভেজ তালুকদার, প্রতিষ্ঠাতা ও অধ্যক্ষ"}
+              />
+            </div>
+            <div className="founder-profile-copy">
+              <p className="founder-profile-kicker">{lang === "en" ? "Founder · Principal" : "প্রতিষ্ঠাতা · অধ্যক্ষ"}</p>
+              <h3>M. A. K. Parvez Talukdar</h3>
+              <p className="founder-profile-bn">এম. এ. কে. পারভেজ তালুকদার</p>
+              <p className="founder-profile-role">
+                {lang === "en"
+                  ? "Founder & Principal, Jurist Legal Institute"
+                  : "প্রতিষ্ঠাতা ও অধ্যক্ষ, জুরিস্ট লিগ্যাল ইনস্টিটিউট"}
+              </p>
+              <div className="founder-profile-details">
+                <span>{lang === "en" ? "LL.B. (Honours), LL.M." : "এলএল.বি. (সম্মান), এলএল.এম."}</span>
+                <span>{lang === "en" ? "University of Chittagong" : "চট্টগ্রাম বিশ্ববিদ্যালয়"}</span>
+                <span>{lang === "en" ? "Advocate, Bangladesh Supreme Court" : "আইনজীবী, বাংলাদেশ সুপ্রিম কোর্ট"}</span>
+              </div>
+            </div>
+          </article>
+
           <nav className="faculty-nav" aria-label={lang === "en" ? "Faculty categories" : "ফ্যাকাল্টি বিভাগ"}>
             <button type="button" className={facultyCategory === "all" ? "is-active" : ""} aria-pressed={facultyCategory === "all"} onClick={() => setFacultyCategory("all")}>
               {lang === "en" ? "All Faculty" : "সব ফ্যাকাল্টি"}
@@ -710,10 +734,10 @@ export function Home() {
             {[
               ["distinguished", "Distinguished Faculty"],
               ["supreme-court", "Supreme Court Practice"],
+              ["banking", "Banking & Professional Expertise"],
               ["judge-court", "Judge Court Practice"],
               ["legal-drafting", "Legal Drafting"],
               ["advocate-clerk", "Advocate Clerk Training"],
-              ["banking", "Banking & Professional Expertise"],
               ["media", "Media & Communication"],
               ["draft-survey", "Draft Writing & Survey"],
             ].map(([id, label]) => (

@@ -38,6 +38,11 @@ export const facultyCategories: FacultyCategory[] = [
     title: { en: "Supreme Court Practice Learning", bn: "সুপ্রিম কোর্ট প্র্যাকটিস প্রশিক্ষণ" },
   },
   {
+    id: "banking",
+    serial: 6,
+    title: { en: "Banking & Professional Expertise", bn: "ব্যাংকিং ও পেশাগত দক্ষতা" },
+  },
+  {
     id: "judge-court",
     serial: 3,
     title: { en: "Judge Court Practice", bn: "জজ কোর্ট প্র্যাকটিস — দেওয়ানি ও ফৌজদারি" },
@@ -52,11 +57,6 @@ export const facultyCategories: FacultyCategory[] = [
     id: "advocate-clerk",
     serial: 5,
     title: { en: "Advocate Clerk & Court Practice", bn: "অ্যাডভোকেট ক্লার্ক ও কোর্ট প্র্যাকটিস প্রশিক্ষণ" },
-  },
-  {
-    id: "banking",
-    serial: 6,
-    title: { en: "Banking & Professional Expertise", bn: "ব্যাংকিং ও পেশাগত দক্ষতা" },
   },
   {
     id: "media",

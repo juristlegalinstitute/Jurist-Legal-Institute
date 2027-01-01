@@ -79,6 +79,28 @@
 :lang(bn) h1, :lang(bn) h2 { line-height: 1.3; letter-spacing: 0; }
 :lang(bn) * { letter-spacing: 0 !important; }
 
+.founder-profile {
+  display: grid;
+  max-width: 1080px;
+  grid-template-columns: minmax(260px, 0.75fr) 1.25fr;
+  margin: 0 auto 62px;
+  overflow: hidden;
+  border: 1px solid rgba(185, 154, 98, 0.32);
+  background: linear-gradient(135deg, rgba(185, 154, 98, 0.12), transparent 38%), rgba(9, 13, 20, 0.88);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(18px);
+}
+
+.founder-profile-photo { min-height: 430px; overflow: hidden; background: #10131a; }
+.founder-profile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.founder-profile-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 5vw, 64px); }
+.founder-profile-kicker { color: var(--color-gold-2); font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.founder-profile-copy h3 { margin-top: 14px; font-family: var(--font-display); font-size: clamp(38px, 5vw, 62px); line-height: 0.98; }
+.founder-profile-bn { margin-top: 11px; color: var(--color-mist); font-family: "Noto Serif Bengali", serif; font-size: 19px; }
+.founder-profile-role { margin-top: 20px; color: var(--color-gold-2); font-size: 15px; line-height: 1.6; }
+.founder-profile-details { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.founder-profile-details span { border: 1px solid var(--color-line); padding: 8px 10px; color: rgba(242, 237, 227, 0.72); font-size: 11px; line-height: 1.4; }
+
 .faculty-nav {
   display: flex;
   gap: 8px;
@@ -380,6 +402,15 @@
 }
 
 @media (max-width: 640px) {
+  .founder-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .founder-profile-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
   .faculty-nav {
     margin-bottom: 38px;
   }
