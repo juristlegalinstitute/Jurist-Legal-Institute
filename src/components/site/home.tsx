@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { facultyCategories, facultyMembers, type FacultyCategoryId } from "@/lib/faculty";
 
 type Lang = "en" | "bn";
 
@@ -334,6 +335,8 @@ const instituteSections = {
 export function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [open, setOpen] = useState(false);
+  const [facultyCategory, setFacultyCategory] = useState<"all" | FacultyCategoryId>("all");
+  const [selectedFacultyId, setSelectedFacultyId] = useState<string | null>(null);
   const [courseQuery, setCourseQuery] = useState("");
   const [courseCategory, setCourseCategory] = useState<number | "all">("all");
   const [selectedCourse, setSelectedCourse] = useState<string>(courses[0].en);
@@ -350,6 +353,14 @@ export function Home() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => {
+    if (!selectedFacultyId) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedFacultyId(null);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [selectedFacultyId]);
   function choose(next: Lang) {
     setLang(next);
     try {
@@ -683,26 +694,139 @@ export function Home() {
 
       <section id="faculty" className="girih relative overflow-hidden bg-navy px-5 py-16 text-paper md:px-8 md:py-24">
         <div className="relative mx-auto max-w-[1400px]">
-          <div className="mb-8 text-center">
-            <p className="text-[11px] tracking-[0.24em] text-gold-2 uppercase">{sections.faculty.kicker}</p>
-            <h2 className="font-display mt-3 text-4xl md:text-6xl">{sections.faculty.heading}</h2>
+          <div className="mb-10 text-center">
+            <p className="text-[11px] tracking-[0.24em] text-gold-2 uppercase">
+              {lang === "en" ? "Faculty & Professional Trainers" : "ফ্যাকাল্টি ও পেশাগত প্রশিক্ষক"}
+            </p>
+            <h2 className="font-display mt-3 text-4xl md:text-6xl">
+              {lang === "en" ? "Distinguished minds in legal education" : "আইনি শিক্ষায় সম্মানিত শিক্ষকবৃন্দ"}
+            </h2>
           </div>
-          <article className="grid overflow-hidden border border-line bg-ink/85 shadow-2xl md:grid-cols-[.8fr_1.2fr]">
-            <img src="/photos/parvez.jpeg" alt={lang === "en" ? "M. A. K. Parvez Talukdar" : "এম. এ. কে. পারভেজ তালুকদার"} className="aspect-[4/5] h-full w-full object-cover object-top md:aspect-auto md:min-h-[480px]" />
-            <div className="p-6 md:p-10 lg:p-12">
-              <p className="text-[11px] tracking-[0.24em] text-gold-2 uppercase">{sections.faculty.role}</p>
-              <h3 className="font-display mt-3 text-4xl md:text-5xl">M. A. K. Parvez Talukdar</h3>
-              <p className="mt-4 leading-relaxed text-mist">{sections.faculty.biography}</p>
-              <p className="mt-3 font-semibold text-paper">{sections.faculty.education}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {sections.faculty.credentials.map((credential) => (
-                  <span key={credential} className="border border-line-strong px-3 py-2 text-xs leading-relaxed text-paper/85">
-                    {credential}
-                  </span>
-                ))}
+
+          <nav className="faculty-nav" aria-label={lang === "en" ? "Faculty categories" : "ফ্যাকাল্টি বিভাগ"}>
+            <button type="button" className={facultyCategory === "all" ? "is-active" : ""} aria-pressed={facultyCategory === "all"} onClick={() => setFacultyCategory("all")}>
+              {lang === "en" ? "All Faculty" : "সব ফ্যাকাল্টি"}
+            </button>
+            {[
+              ["distinguished", "Distinguished Faculty"],
+              ["supreme-court", "Supreme Court Practice"],
+              ["judge-court", "Judge Court Practice"],
+              ["legal-drafting", "Legal Drafting"],
+              ["advocate-clerk", "Advocate Clerk Training"],
+              ["banking", "Banking & Professional Expertise"],
+              ["media", "Media & Communication"],
+              ["draft-survey", "Draft Writing & Survey"],
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className={facultyCategory === id ? "is-active" : ""}
+                aria-pressed={facultyCategory === id}
+                onClick={() => setFacultyCategory(id as FacultyCategoryId)}
+              >
+                {lang === "en" ? label : ({
+                  distinguished: "সম্মানিত ফ্যাকাল্টি",
+                  "supreme-court": "সুপ্রিম কোর্ট প্র্যাকটিস",
+                  "judge-court": "জজ কোর্ট প্র্যাকটিস",
+                  "legal-drafting": "লিগ্যাল ড্রাফটিং",
+                  "advocate-clerk": "অ্যাডভোকেট ক্লার্ক",
+                  banking: "ব্যাংকিং ও পেশাগত দক্ষতা",
+                  media: "মিডিয়া ও কমিউনিকেশন",
+                  "draft-survey": "ড্রাফট রাইটিং ও সার্ভে",
+                } as Record<string, string>)[id]}
+              </button>
+            ))}
+          </nav>
+
+          {facultyCategories
+            .filter((category) => facultyCategory === "all" || facultyCategory === category.id)
+            .map((category) => {
+              const members = facultyMembers
+                .filter((member) => member.memberships.some((membership) => membership.category === category.id))
+                .sort((a, b) => {
+                  const aOrder = a.memberships.find((membership) => membership.category === category.id)?.serial ?? 0;
+                  const bOrder = b.memberships.find((membership) => membership.category === category.id)?.serial ?? 0;
+                  return aOrder - bOrder;
+                });
+              return (
+                <section key={category.id} className="faculty-category" aria-labelledby={`faculty-${category.id}`}>
+                  <div className="faculty-category-heading">
+                    <span>{String(category.serial).padStart(2, "0")}</span>
+                    <div>
+                      <h3 id={`faculty-${category.id}`}>{lang === "en" ? category.title.en : category.title.bn}</h3>
+                      {category.subtitle && <p>{lang === "en" ? category.subtitle.en : category.subtitle.bn}</p>}
+                    </div>
+                  </div>
+                  <div className={`faculty-grid faculty-grid-${category.id}`}>
+                    {members.map((member) => (
+                      <article className="faculty-card" key={`${category.id}-${member.id}`}>
+                        <div className="faculty-photo">
+                          {member.image ? (
+                            <img src={member.image} alt={lang === "en" ? member.name.en : member.name.bn} loading="lazy" />
+                          ) : (
+                            <div className="faculty-placeholder" role="img" aria-label={lang === "en" ? `Portrait pending for ${member.name.en}` : `${member.name.bn} এর ছবি প্রয়োজন`}>
+                              <span>JLI</span>
+                              <small>{lang === "en" ? "Portrait pending" : "চিত্র প্রয়োজন"}</small>
+                            </div>
+                          )}
+                        </div>
+                        <div className="faculty-card-content">
+                          <p className="faculty-category-label">{lang === "en" ? category.title.en : category.title.bn}</p>
+                          <h4>{lang === "en" ? member.name.en : member.name.bn}</h4>
+                          {lang === "bn" && <p className="faculty-english-name">{member.name.en}</p>}
+                          <p className="faculty-designation">{lang === "en" ? member.designation.en : member.designation.bn}</p>
+                          {member.qualifications.length > 0 && (
+                            <ul className="faculty-qualifications">
+                              {member.qualifications.map((qualification) => (
+                                <li key={qualification.en}>{lang === "en" ? qualification.en : qualification.bn}</li>
+                              ))}
+                            </ul>
+                          )}
+                          <button type="button" className="faculty-profile-button" onClick={() => setSelectedFacultyId(member.id)}>
+                            {lang === "en" ? "View Profile" : "প্রোফাইল দেখুন"}
+                            <ArrowUpRight size={15} aria-hidden="true" />
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+
+          {selectedFacultyId && (() => {
+            const member = facultyMembers.find((item) => item.id === selectedFacultyId);
+            if (!member) return null;
+            return (
+              <div className="faculty-modal-backdrop" role="presentation" onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setSelectedFacultyId(null);
+              }}>
+                <section className="faculty-modal" role="dialog" aria-modal="true" aria-labelledby="faculty-modal-title">
+                  <button type="button" className="faculty-modal-close" aria-label={lang === "en" ? "Close profile" : "প্রোফাইল বন্ধ করুন"} onClick={() => setSelectedFacultyId(null)}>
+                    <X size={20} aria-hidden="true" />
+                  </button>
+                  <p className="faculty-category-label">{lang === "en" ? "Faculty profile" : "ফ্যাকাল্টি প্রোফাইল"}</p>
+                  <h3 id="faculty-modal-title">{lang === "en" ? member.name.en : member.name.bn}</h3>
+                  {lang === "en" && member.name.bn !== member.name.en && <p className="faculty-modal-bn">{member.name.bn}</p>}
+                  {lang === "bn" && <p className="faculty-modal-bn">{member.name.en}</p>}
+                  <p className="faculty-modal-designation">{lang === "en" ? member.designation.en : member.designation.bn}</p>
+                  {member.qualifications.length > 0 && (
+                    <ul className="faculty-qualifications">
+                      {member.qualifications.map((qualification) => (
+                        <li key={qualification.en}>{lang === "en" ? qualification.en : qualification.bn}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {member.chamberAddress && (
+                    <div className="faculty-chamber">
+                      <span>{lang === "en" ? "Court Chamber" : "কোর্ট চেম্বার"}</span>
+                      <p>{lang === "en" ? member.chamberAddress.en : member.chamberAddress.bn}</p>
+                    </div>
+                  )}
+                </section>
               </div>
-            </div>
-          </article>
+            );
+          })()}
         </div>
       </section>
 
