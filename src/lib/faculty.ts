@@ -39,23 +39,23 @@ export const facultyCategories: FacultyCategory[] = [
   },
   {
     id: "banking",
-    serial: 6,
+    serial: 3,
     title: { en: "Banking & Professional Expertise", bn: "ব্যাংকিং ও পেশাগত দক্ষতা" },
   },
   {
     id: "judge-court",
-    serial: 3,
+    serial: 4,
     title: { en: "Judge Court Practice", bn: "জজ কোর্ট প্র্যাকটিস — দেওয়ানি ও ফৌজদারি" },
     subtitle: { en: "Civil & Criminal Court Practice", bn: "দেওয়ানি ও ফৌজদারি আদালত অনুশীলন" },
   },
   {
     id: "legal-drafting",
-    serial: 4,
+    serial: 5,
     title: { en: "Legal Drafting & Professional Drafting", bn: "লিগ্যাল ড্রাফটিং ও প্রফেশনাল ড্রাফটিং" },
   },
   {
     id: "advocate-clerk",
-    serial: 5,
+    serial: 6,
     title: { en: "Advocate Clerk & Court Practice", bn: "অ্যাডভোকেট ক্লার্ক ও কোর্ট প্র্যাকটিস প্রশিক্ষণ" },
   },
   {
